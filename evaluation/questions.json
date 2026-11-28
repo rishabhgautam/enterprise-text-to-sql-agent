@@ -1,0 +1,15 @@
+[
+  {
+    "question": "How many interactions are there?",
+    "expected_sql": "SELECT COUNT(*) FROM interactions",
+    "expected_count": 10000
+  },
+  {
+    "question": "What is average handle time by region?",
+    "expected_sql": "SELECT region, AVG(handle_time_minutes) FROM interactions GROUP BY region"
+  },
+  {
+    "question": "What is the resolution rate by channel?",
+    "expected_sql": "SELECT channel, 100.0 * AVG(CASE WHEN resolved THEN 1 ELSE 0 END) FROM interactions GROUP BY channel"
+  }
+]
