@@ -1,0 +1,12 @@
+[project]
+name = "enterprise-text-to-sql-agent"
+version = "0.1.0"
+description = "Governed conversational analytics reference application"
+requires-python = ">=3.11"
+dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1", "langgraph>=0.2,<2", "langchain-openai>=0.2,<1", "sqlglot>=26,<29", "pydantic>=2,<3"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10", "httpx>=0.27,<1"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
